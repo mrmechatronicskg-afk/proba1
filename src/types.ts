@@ -1,7 +1,7 @@
 export type WorkOrderStatus = 'otvoren' | 'u_toku' | 'cekaju_delovi' | 'zavrsen' | 'otkazan'
 export type Priority = 'nizak' | 'srednji' | 'visok' | 'kritican'
 export type AssetStatus = 'operativan' | 'na_odrzavanju' | 'van_rada' | 'rezerva'
-export type ViewId = 'pregled' | 'nalozi' | 'oprema' | 'raspored'
+export type ViewId = 'pregled' | 'nalozi' | 'oprema' | 'raspored' | 'baza'
 
 export interface Technician {
   id: string

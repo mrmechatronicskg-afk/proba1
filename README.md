@@ -1,6 +1,6 @@
 # Održavanje — Kontrolna tabla
 
-Web aplikacija za praćenje održavanja pogona: radni nalozi, status opreme i raspored servisa.
+Web aplikacija za praćenje održavanja pogona sa **SQLite** bazom: radni nalozi, oprema, raspored i uvoz/izvoz podataka.
 
 ## Pokretanje
 
@@ -9,18 +9,34 @@ npm install
 npm run dev
 ```
 
-Build:
+Pokreće API (`:3001`) i Vite (`:5173`). Otvori http://localhost:5173/
 
-```bash
-npm run build
-npm run preview
+## Baza podataka
+
+- SQLite fajl: `data/maintenance.db` (kreira se automatski sa seed podacima)
+- U UI: sekcija **Baza**
+  - uvoz **JSON** ili **SQLite (.db)**
+  - izvoz JSON / `.db`
+  - reset na seed
+
+Primer JSON uvoza: `public/sample-import.json`
+
+### JSON format
+
+```json
+{
+  "technicians": [],
+  "assets": [],
+  "workOrders": []
+}
 ```
 
-## Funkcije
+SQLite mora imati tabele: `technicians`, `assets`, `work_orders`.
 
-- **Pregled** — KPI (otvoreni/kritični nalozi, oprema van linije, zdravlje), prioritetni nalozi i tim
-- **Radni nalozi** — filteri, pretraga, detalji i ažuriranje statusa
-- **Oprema** — status, zdravlje i planirani servisi
-- **Raspored** — hronološki pregled rokova i preventivnih servisa
+## Skripte
 
-Podaci su mock (lokalni state) — spremno za povezivanje na API.
+| Komanda | Opis |
+|---|---|
+| `npm run dev` | API + frontend |
+| `npm run build` | produkcijski build frontenda |
+| `npm run start` | samo API |

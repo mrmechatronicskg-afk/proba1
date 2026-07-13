@@ -11,6 +11,7 @@ const nav: { id: ViewId; label: string; hint: string; index: string }[] = [
   { id: 'nalozi', label: 'Radni nalozi', hint: 'Aktivni poslovi', index: '02' },
   { id: 'oprema', label: 'Oprema', hint: 'Sredstva i status', index: '03' },
   { id: 'raspored', label: 'Raspored', hint: 'Nadolazeći servisi', index: '04' },
+  { id: 'baza', label: 'Baza', hint: 'Uvoz / izvoz', index: '05' },
 ]
 
 export function Sidebar({ active, onChange, openCount }: SidebarProps) {

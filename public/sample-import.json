@@ -1,0 +1,64 @@
+{
+  "technicians": [
+    {
+      "id": "t1",
+      "name": "Petar Marković",
+      "role": "Mehaničar",
+      "activeOrders": 1
+    },
+    {
+      "id": "t2",
+      "name": "Ivana Đorđević",
+      "role": "Električar",
+      "activeOrders": 1
+    }
+  ],
+  "assets": [
+    {
+      "id": "a1",
+      "name": "Presa H-100",
+      "location": "Hala 1",
+      "category": "Hidraulika",
+      "status": "operativan",
+      "lastService": "2026-06-01",
+      "nextService": "2026-08-01",
+      "health": 88
+    },
+    {
+      "id": "a2",
+      "name": "Ventilator V-3",
+      "location": "Hala 2",
+      "category": "HVAC",
+      "status": "na_odrzavanju",
+      "lastService": "2026-07-01",
+      "nextService": "2026-07-20",
+      "health": 51
+    }
+  ],
+  "workOrders": [
+    {
+      "id": "WO-2001",
+      "title": "Servis prese H-100",
+      "assetId": "a1",
+      "status": "otvoren",
+      "priority": "srednji",
+      "assigneeId": "t1",
+      "dueDate": "2026-07-22",
+      "createdAt": "2026-07-10",
+      "description": "Preventivna provera hidraulike i zaptivki.",
+      "estimatedHours": 3
+    },
+    {
+      "id": "WO-2002",
+      "title": "Zamena ležaja ventilatora",
+      "assetId": "a2",
+      "status": "u_toku",
+      "priority": "visok",
+      "assigneeId": "t2",
+      "dueDate": "2026-07-15",
+      "createdAt": "2026-07-12",
+      "description": "Buka u ležaju, potrebna zamena.",
+      "estimatedHours": 4
+    }
+  ]
+}
