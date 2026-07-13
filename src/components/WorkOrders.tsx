@@ -61,6 +61,7 @@ export function WorkOrders({
     <div className="view work-orders">
       <header className="view-header">
         <div>
+          <span className="view-kicker">Work orders</span>
           <h1>Radni nalozi</h1>
           <p>Praćenje, filtriranje i ažuriranje statusa održavanja.</p>
         </div>

@@ -29,11 +29,12 @@ export function Overview({ orders, assets, technicians, onOpenOrders }: Overview
     <div className="view overview">
       <header className="view-header">
         <div>
+          <span className="view-kicker">Realtime overview</span>
           <h1>Pregled pogona</h1>
-          <p>Trenutno stanje održavanja i prioritetni nalozi.</p>
+          <p>Trenutno stanje održavanja, prioritetni nalozi i kapacitet tima.</p>
         </div>
         <button type="button" className="btn-primary" onClick={onOpenOrders}>
-          Svi nalozi
+          Svi nalozi →
         </button>
       </header>
 
@@ -74,7 +75,7 @@ export function Overview({ orders, assets, technicians, onOpenOrders }: Overview
                 <li
                   key={order.id}
                   className="order-row"
-                  style={{ animationDelay: `${i * 60}ms` }}
+                  style={{ animationDelay: `${i * 70}ms` }}
                 >
                   <div className="order-main">
                     <div className="order-id-line">
@@ -107,7 +108,7 @@ export function Overview({ orders, assets, technicians, onOpenOrders }: Overview
               <li
                 key={tech.id}
                 className="tech-row"
-                style={{ animationDelay: `${i * 60}ms` }}
+                style={{ animationDelay: `${i * 70}ms` }}
               >
                 <div className="tech-avatar" aria-hidden="true">
                   {tech.name

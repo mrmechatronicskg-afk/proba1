@@ -29,6 +29,7 @@ export function Assets({ assets }: AssetsProps) {
     <div className="view assets-view">
       <header className="view-header">
         <div>
+          <span className="view-kicker">Assets</span>
           <h1>Oprema</h1>
           <p>Status sredstava, zdravlje i planirani servisi.</p>
         </div>

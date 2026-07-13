@@ -54,6 +54,7 @@ export function Schedule({ orders, assets }: ScheduleProps) {
     <div className="view schedule-view">
       <header className="view-header">
         <div>
+          <span className="view-kicker">Schedule</span>
           <h1>Raspored</h1>
           <p>Nadolazeći rokovi naloga i planirani servisi.</p>
         </div>

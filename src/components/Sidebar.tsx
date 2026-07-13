@@ -6,11 +6,11 @@ interface SidebarProps {
   openCount: number
 }
 
-const nav: { id: ViewId; label: string; hint: string }[] = [
-  { id: 'pregled', label: 'Pregled', hint: 'Stanje sistema' },
-  { id: 'nalozi', label: 'Radni nalozi', hint: 'Aktivni poslovi' },
-  { id: 'oprema', label: 'Oprema', hint: 'Sredstva i status' },
-  { id: 'raspored', label: 'Raspored', hint: 'Nadolazeći servisi' },
+const nav: { id: ViewId; label: string; hint: string; index: string }[] = [
+  { id: 'pregled', label: 'Pregled', hint: 'Stanje sistema', index: '01' },
+  { id: 'nalozi', label: 'Radni nalozi', hint: 'Aktivni poslovi', index: '02' },
+  { id: 'oprema', label: 'Oprema', hint: 'Sredstva i status', index: '03' },
+  { id: 'raspored', label: 'Raspored', hint: 'Nadolazeći servisi', index: '04' },
 ]
 
 export function Sidebar({ active, onChange, openCount }: SidebarProps) {
@@ -20,8 +20,12 @@ export function Sidebar({ active, onChange, openCount }: SidebarProps) {
         <span className="brand-mark" aria-hidden="true" />
         <div>
           <p className="brand-name">Održavanje</p>
-          <p className="brand-sub">Kontrolna tabla</p>
+          <p className="brand-sub">Ops Control</p>
         </div>
+      </div>
+
+      <div className="live-dot" aria-live="polite">
+        Live · pogon
       </div>
 
       <nav className="nav" aria-label="Glavna navigacija">
@@ -32,6 +36,7 @@ export function Sidebar({ active, onChange, openCount }: SidebarProps) {
             className={`nav-item ${active === item.id ? 'is-active' : ''}`}
             onClick={() => onChange(item.id)}
           >
+            <span className="nav-index">{item.index}</span>
             <span className="nav-label">{item.label}</span>
             <span className="nav-hint">{item.hint}</span>
             {item.id === 'nalozi' && openCount > 0 && (
