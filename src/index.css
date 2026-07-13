@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+:root {
+  --bg: #e8edf2;
+  --bg-elevated: #f4f7fa;
+  --surface: #ffffff;
+  --ink: #15202b;
+  --ink-muted: #5a6b7b;
+  --line: #cfd8e3;
+  --sidebar: #0f1c28;
+  --sidebar-ink: #d7e2ec;
+  --sidebar-muted: #8aa0b4;
+  --accent: #0e7c6b;
+  --accent-soft: #d5f0ea;
+  --warn: #b45309;
+  --warn-soft: #fde8c8;
+  --danger: #b42318;
+  --danger-soft: #fde2df;
+  --info: #1d4e89;
+  --info-soft: #dce9f8;
+  --good: #1a7a45;
+  --good-soft: #d8f3e4;
+  --shadow: 0 12px 32px rgba(15, 28, 40, 0.08);
+  --radius: 14px;
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-body);
+  background:
+    radial-gradient(1200px 600px at 90% -10%, rgba(14, 124, 107, 0.12), transparent 55%),
+    radial-gradient(900px 500px at -10% 30%, rgba(29, 78, 137, 0.1), transparent 50%),
+    linear-gradient(165deg, #dfe7ef 0%, var(--bg) 45%, #eef3f7 100%);
+  background-attachment: fixed;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image:
+    linear-gradient(rgba(15, 28, 40, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 28, 40, 0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse at center, black 35%, transparent 80%);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
