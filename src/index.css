@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-0: #06080c;
+  --bg-1: #0b1018;
+  --bg-2: #121926;
+  --surface: rgba(18, 25, 38, 0.72);
+  --surface-solid: #121926;
+  --surface-2: rgba(255, 255, 255, 0.035);
+  --ink: #eef3f8;
+  --ink-muted: #8b9bb0;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.14);
+  --accent: #2ef2a8;
+  --accent-2: #79ffe0;
+  --accent-dim: rgba(46, 242, 168, 0.12);
+  --accent-ink: #042218;
+  --warn: #ffb020;
+  --warn-dim: rgba(255, 176, 32, 0.14);
+  --danger: #ff5d5d;
+  --danger-dim: rgba(255, 93, 93, 0.14);
+  --info: #6eb6ff;
+  --info-dim: rgba(110, 182, 255, 0.14);
+  --good: #3dd68c;
+  --good-dim: rgba(61, 214, 140, 0.14);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'Manrope', sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-body);
+  background: var(--bg-0);
+  overflow-x: hidden;
+}
+
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 50%;
+  filter: blur(80px);
+}
+
+body::before {
+  width: 42vw;
+  height: 42vw;
+  top: -12vw;
+  right: -8vw;
+  background: radial-gradient(circle, rgba(46, 242, 168, 0.18), transparent 70%);
+  animation: drift-a 18s ease-in-out infinite alternate;
+}
+
+body::after {
+  width: 36vw;
+  height: 36vw;
+  bottom: -10vw;
+  left: -8vw;
+  background: radial-gradient(circle, rgba(110, 182, 255, 0.14), transparent 70%);
+  animation: drift-b 22s ease-in-out infinite alternate;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+@keyframes drift-a {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(-4vw, 3vw) scale(1.08); }
+}
+
+@keyframes drift-b {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(5vw, -2vw) scale(1.12); }
+}
